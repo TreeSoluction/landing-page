@@ -1,5 +1,5 @@
 import { createLimiter } from "@/lib/antispam";
-import { sendPedido } from "@/lib/mail";
+import { sendConfirmacao, sendPedido } from "@/lib/mail";
 import { parsePedido } from "@/lib/pedido";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -62,5 +62,9 @@ export async function POST(request: Request) {
     console.error("Falha ao enviar pedido:", error instanceof Error ? error.message : error);
     return reply(502, UNAVAILABLE);
   }
+  // O pedido já chegou. A confirmação vai em paralelo: se falhar, o cliente não vê erro.
+  void sendConfirmacao(smtp, parsed.pedido).catch((error) => {
+    console.error("Falha ao enviar a confirmação:", error instanceof Error ? error.message : error);
+  });
   return reply(200, SENT);
 }
