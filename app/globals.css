@@ -1,0 +1,244 @@
+:root {
+  color-scheme: light dark;
+  --noite: #181a33;
+  --azul: #3454f4;
+  --violeta: #7c4deb;
+  --fruto: #ffb020;
+  --bg: #ffffff;
+  --tint: #f1f2f8;
+  --ink: #181a33;
+  --muted: #53566f;
+  --line: #d9dbe9;
+  --link: #3454f4;
+  --field: #ffffff;
+  --danger: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181a33;
+    --tint: #212446;
+    --ink: #f3f4fb;
+    --muted: #b9bcd6;
+    --line: #383c66;
+    --link: #a3b2ff;
+    --field: #181a33;
+    --danger: #ffa49c;
+  }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Instrument Sans Variable", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 { font-family: var(--mono), monospace; letter-spacing: -0.06em; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.25rem); margin: 0 0 1.25rem; letter-spacing: -0.08em; }
+h2 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); margin: 0 0 1.25rem; }
+h3 { font-size: 1.05rem; margin: 0; }
+p { margin: 0 0 0.75rem; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 760px; }
+section { padding: 4.5rem 0; }
+.lead { font-size: 1.25rem; max-width: 38rem; margin-bottom: 2rem; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: var(--bg); padding: 0.5rem 1rem; }
+
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.25rem; padding-bottom: 0.5rem; }
+.brand { display: inline-flex; }
+.brand img { display: block; height: 40px; width: auto; }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+nav a { color: var(--ink); text-decoration: none; padding: 0.6rem 0; }
+nav a:hover { text-decoration: underline; }
+@media (max-width: 480px) { nav { column-gap: 0.85rem; font-size: 0.95rem; } }
+
+.tree { width: min(100%, 420px); margin: 0 auto; }
+/* Um único momento de movimento: os blocos se encaixam, de baixo para cima. */
+@media (prefers-reduced-motion: no-preference) {
+  .tree rect { animation: encaixe 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+@keyframes encaixe { from { opacity: 0; transform: translateY(-28px); } }
+
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--azul);
+  color: #fff;
+  font: 700 0.95rem/1.4 var(--mono), monospace;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { filter: brightness(1.07); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: 0.6; cursor: wait; }
+
+
+.night { --ink: #f3f4fb; --muted: #b9bcd6; --link: #a3b2ff; --field: #212446; --danger: #ffa49c; background: #181a33; color: var(--ink); color-scheme: dark; }
+@media (prefers-color-scheme: dark) { .night { border-top: 1px solid var(--line); } }
+.night .button { background: var(--fruto); color: #181a33; }
+
+.form { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .form { grid-template-columns: 1fr 1fr; } }
+.wide { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+label { font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; }
+.escolha { display: flex; flex-wrap: wrap; column-gap: 1.75rem; margin: 0; padding: 0; border: 0; }
+.escolha legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.escolha label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 400; cursor: pointer; }
+.escolha input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--fruto); }
+.escolha[aria-invalid] { border: 0; }
+.escolha .field-error { flex-basis: 100%; }
+[aria-invalid] { border: 2px solid var(--danger); }
+.field-error, .status.error { color: var(--danger); }
+.status { min-height: 1.6rem; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+.note { color: var(--muted); }
+.trap { position: absolute; left: -999rem; }
+
+footer { background: #181a33; color: #c9cce3; padding: 2.5rem 0; border-top: 1px solid #383c66; }
+footer a { color: #c9cce3; }
+footer p { margin: 0.9rem 0 0; overflow-wrap: anywhere; }
+
+/* A página é a árvore: copa na abertura, tronco no meio, chão e raízes no fim. */
+.copa { padding: 3rem 0 0; text-align: center; }
+.copa h1 { font-size: clamp(2.3rem, 8.4vw, 6rem); margin-bottom: 1.25rem; }
+.copa p { max-width: 36rem; margin: 0 auto 1.5rem; font-size: 1.15rem; }
+.tree { display: block; margin-top: 2.5rem; }
+
+.pomar { --bloco: 30px; position: relative; isolation: isolate; padding-bottom: 3rem; }
+.spine {
+  position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: calc(var(--bloco) * 2); margin-left: calc(var(--bloco) * -1);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect x='1.5' y='1.5' width='27' height='27' rx='4.5' fill='%233454F4'/%3E%3Crect x='31.5' y='1.5' width='27' height='27' rx='4.5' fill='%237C4DEB'/%3E%3C/svg%3E") repeat-y top / 100% auto;
+  clip-path: inset(0 0 calc(100% - var(--grown, 100%)) 0);
+}
+.no-tronco { width: fit-content; max-width: 100%; margin-inline: auto; padding: 0.25rem 1rem; background: var(--bg); text-align: center; }
+#frutos h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); margin-bottom: 3rem; }
+
+/*
+ * Tudo se mede em blocos, para os galhos encaixarem no tronco e nos quadros:
+ * o tronco tem 2 blocos de largura e cada galho tem --galho blocos.
+ */
+.fruto p, .chao p { margin: 0 0 0.5rem; }
+.cacho { --galho: 2; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--bloco) * (2 + 2 * var(--galho))); row-gap: 3rem; align-items: start; margin-bottom: 4.5rem; }
+.fruto { position: relative; }
+.fruto:nth-child(even) { margin-top: 150px; }
+.tela { display: block; aspect-ratio: 16 / 10; border: 6px solid var(--noite); border-radius: 12px; overflow: hidden; background: #212446; margin-bottom: 1rem; transition: transform 0.25s ease; }
+.tela img, .arte { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+a.tela:hover { transform: translateY(-4px); }
+.ramo {
+  position: absolute; top: 90px; width: calc(var(--bloco) * var(--galho)); height: var(--bloco);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1.5' y='1.5' width='27' height='27' rx='4.5' fill='%2319AF72'/%3E%3C/svg%3E") repeat-x left / var(--bloco) var(--bloco);
+}
+.fruto:nth-child(odd) .ramo { left: 100%; }
+.fruto:nth-child(even) .ramo { right: 100%; }
+.texto { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.5rem; }
+.texto h3 { font-size: 1.4rem; }
+.by { color: var(--muted); }
+.texto .by { margin: 0; }
+.mark { display: block; width: 52px; height: 52px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid var(--line); transform-origin: 50% 0; flex: none; }
+.mark.longa { width: 104px; height: 44px; }
+.mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Mobile do tronco: liga a copa (no centro) ao tronco (à esquerda). */
+.raiz { display: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 32px; }
+.links a.docs { padding: 0.15rem 0.8rem; border: 2px solid currentColor; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+/* Chão: o tronco termina aqui e os frutos caídos ficam sobre a terra. */
+.chao { padding: 0 0 4rem; background: var(--tint); color: var(--muted); }
+.chao h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-top: 2.5rem; }
+.chao .cacho { --bloco: 30px; margin: 2rem 0 0; }
+.chao .fruto:nth-child(even) { margin-top: 0; }
+.chao .ramo { display: none; }
+.chao .tela { border-color: var(--line); }
+.chao .tela, .chao .mark { filter: grayscale(1); opacity: 0.75; }
+.ground { display: block; width: 100%; height: 30px; fill: var(--violeta); opacity: 0.35; }
+
+/* Os dois sócios são os dois troncos. */
+.troncos h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); text-align: center; }
+.troncos .lead { margin-inline: auto; text-align: center; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 140px; }
+.people li { display: flex; flex-direction: column; }
+.tronco { height: 28px; margin-bottom: 1.25rem; transform-origin: right; background: repeating-linear-gradient(90deg, var(--azul) 0 27px, transparent 27px 30px); }
+.violeta .tronco { transform-origin: left; background-image: repeating-linear-gradient(90deg, var(--violeta) 0 27px, transparent 27px 30px); }
+.people p { margin: 0.35rem 0; color: var(--muted); }
+.people .bio { color: var(--ink); margin: 0.6rem 0; }
+.people .experience { font-size: 0.95rem; }
+
+.night .icon { fill: currentColor; }
+.stages { display: flex; align-items: flex-end; gap: 2rem; }
+.stages li:nth-child(1) { flex: 1; --desenho: 72px; }
+.stages li:nth-child(2) { flex: 1.15; --desenho: 120px; }
+.stages li:nth-child(3) { flex: 1.35; --desenho: 190px; }
+.stage { display: block; width: var(--desenho); height: var(--desenho); margin-bottom: 1rem; }
+.stages h3 { margin-bottom: 0.5rem; }
+
+@media (max-width: 820px) {
+  .pomar { --bloco: 12px; }
+  .spine { left: 8px; margin-left: 0; top: 12px; }
+  .raiz {
+    display: block; height: 12px; margin-left: 8px; width: round(up, 50% + 4px, 12px); position: relative; z-index: -1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1.5' y='1.5' width='27' height='27' rx='4.5' fill='%233454F4'/%3E%3C/svg%3E") repeat-x left / 12px 12px;
+  }
+  .pomar .wrap { padding-left: 56px; }
+  .no-tronco { margin-inline: 0; padding-inline: 0; text-align: left; }
+  .cacho { --galho: 2; grid-template-columns: 1fr; }
+  .fruto:nth-child(n) { margin-top: 0; }
+  .fruto:nth-child(n) .ramo { left: auto; right: 100%; }
+  .people { grid-template-columns: 1fr; }
+  .stages { flex-direction: column; align-items: flex-start; }
+}
+
+/* Movimento: tudo brota dos blocos. Só para quem não pediu menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .ramo { transition: clip-path 0.4s steps(2) 0.1s; clip-path: inset(0); }
+  .fruto:nth-child(odd)[data-state="wait"] .ramo { clip-path: inset(0 0 0 100%); }
+  .fruto:nth-child(even)[data-state="wait"] .ramo { clip-path: inset(0 100% 0 0); }
+  .fruto :is(.tela, .texto, p) { transition: opacity 0.5s ease 0.3s, scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s, transform 0.25s ease; }
+  .fruto[data-state="wait"] :is(.tela, .texto, p) { opacity: 0; scale: 0.96; }
+  .fruto:hover .mark { animation: balanco 0.9s ease-in-out; }
+  .tronco { transition: scale 0.8s steps(12); }
+  .people li[data-state="wait"] .tronco { scale: 0 1; }
+  .stage rect { transition: opacity 0.3s ease, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .stages li[data-state="wait"] .stage rect { opacity: 0; translate: 0 -14px; }
+}
+@keyframes balanco { 20% { rotate: 11deg; } 45% { rotate: -8deg; } 70% { rotate: 4deg; } }
+
+/*
+ * Barra de rolagem nativa em blocos. O Chrome e o Safari usam os ::-webkit-scrollbar;
+ * o Firefox não desenha blocos e fica só com as cores.
+ */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: var(--tint); }
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='.5' y='.5' width='9' height='9' rx='2' fill='%233454F4'/%3E%3C/svg%3E") repeat-y center top / 10px 10px;
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='.5' y='.5' width='9' height='9' rx='2' fill='%237C4DEB'/%3E%3C/svg%3E");
+}
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--azul) var(--tint); }
+}

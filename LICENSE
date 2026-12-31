@@ -1,0 +1,56 @@
+Copyright (c) 2026 SoluctionTree. Todos os direitos reservados.
+
+LICENÇA PROPRIETÁRIA
+
+Este repositório é público apenas para consulta. O código, os textos, o desenho
+da página, o nome SoluctionTree e a sua logo pertencem à SoluctionTree e aos seus
+autores. Salvo autorização prévia e por escrito da SoluctionTree, é proibido
+copiar, modificar, publicar, distribuir, sublicenciar, vender ou usar este
+material, no todo ou em parte, para qualquer finalidade. Ver o código não concede
+nenhuma licença, expressa ou implícita.
+
+Ressalvas:
+
+1. Os Termos de Serviço do GitHub dão aos usuários do GitHub o direito de ver este
+   repositório e de fazer fork dele dentro do próprio GitHub. Esta licença não
+   restringe esse direito e não concede nada além dele.
+2. Componentes de terceiros seguem as suas próprias licenças, que prevalecem sobre
+   este texto:
+   - fonte Martian Mono (app/fonts/), SIL Open Font License 1.1, ver app/fonts/OFL.txt;
+   - fonte Instrument Sans, SIL Open Font License 1.1, instalada como dependência;
+   - ícones do Font Awesome Free (components/Icon.tsx), CC BY 4.0;
+   - bibliotecas listadas em package.json, cada uma com a sua licença.
+3. Nomes, logos e marcas de terceiros pertencem aos respectivos donos.
+
+O material é fornecido "como está", sem garantias de qualquer tipo.
+
+Pedidos de autorização: soluction@soluctiontree.com
+
+------------------------------------------------------------------------------
+
+Copyright (c) 2026 SoluctionTree. All rights reserved.
+
+PROPRIETARY LICENSE
+
+This repository is public for viewing only. The code, texts, page design, the
+SoluctionTree name and its logo belong to SoluctionTree and its authors. Without
+prior written permission from SoluctionTree, you may not copy, modify, publish,
+distribute, sublicense, sell or use this material, in whole or in part, for any
+purpose. Viewing the code grants no license, express or implied.
+
+Exceptions:
+
+1. The GitHub Terms of Service give GitHub users the right to view this repository
+   and to fork it within GitHub. This license does not restrict that right and
+   grants nothing beyond it.
+2. Third-party components remain under their own licenses, which prevail over
+   this text:
+   - Martian Mono font (app/fonts/), SIL Open Font License 1.1, see app/fonts/OFL.txt;
+   - Instrument Sans font, SIL Open Font License 1.1, installed as a dependency;
+   - Font Awesome Free icons (components/Icon.tsx), CC BY 4.0;
+   - libraries listed in package.json, each under its own license.
+3. Third-party names, logos and trademarks belong to their respective owners.
+
+The material is provided "as is", without warranty of any kind.
+
+Permission requests: soluction@soluctiontree.com

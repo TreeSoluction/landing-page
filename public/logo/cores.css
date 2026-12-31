@@ -1,0 +1,11 @@
+:root {
+  --st-noite: #181A33;        /* texto e fundo escuro */
+  --st-azul: #3454F4;         /* um dos troncos; links e botões */
+  --st-violeta: #7C4DEB;      /* o outro tronco */
+  --st-folha-escura: #0E8F5F; /* "Tree" sobre fundo claro */
+  --st-folha-texto: #0B7A51;  /* verde para texto pequeno sobre branco */
+  --st-folha: #19AF72;
+  --st-folha-clara: #4FCB8E;  /* "Tree" sobre fundo escuro */
+  --st-fruto: #FFB020;        /* destaque, sempre com texto escuro por cima */
+  --st-papel: #FFFFFF;
+}
