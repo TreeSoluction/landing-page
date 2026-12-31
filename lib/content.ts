@@ -2,13 +2,15 @@
 export type Project = {
   id: string;
   name: string;
-  by: string;
+  by?: string;
   detail: string;
   links: { label: string; href: string }[];
   logo?: string; // arquivo em public/projetos; sem logo, o cartão mostra o fruto
   shot?: string; // tela do projeto no ar; com tela, ele ganha destaque
   since?: string; // quando começou (AAAA-MM ou AAAA-MM-DD). Define a ordem: troque aqui.
-  ended?: boolean;
+  ended?: boolean; // fruto que caiu e voltou para a terra
+  became?: string; // id do projeto que nasceu desta ideia, quando houver
+  destino?: string; // onde a ideia foi parar, quando não é um projeto nem a terra
   unreleased?: boolean;
 };
 
@@ -25,7 +27,7 @@ export const projects: Project[] = [
   },
   {
     id: "arrumo",
-    since: "2024-05",
+    since: "2026-10-07",
     logo: "/projetos/arrumo.svg",
     shot: "/projetos/arrumo-tela.webp",
     name: "Arrumo",
@@ -143,25 +145,55 @@ export const projects: Project[] = [
     links: [],
     unreleased: true,
   },
+  // Encerrados. A ordem aqui é a ordem no desenho, do mais antigo ao mais novo.
+  {
+    id: "salon-calendar",
+    name: "Salon Calendar",
+    by: "Alehandro",
+    detail: "Agenda para salões.",
+    links: [],
+    ended: true,
+    became: "arrumo",
+  },
+  {
+    id: "netchat",
+    name: "NetChat",
+    detail: "Não saiu do papel.",
+    links: [],
+    ended: true,
+    became: "arrumo",
+  },
+  {
+    id: "fnext",
+    name: "FNext",
+    detail: "Cadastro de donos e negócios.",
+    links: [],
+    ended: true,
+    became: "nexo",
+  },
   {
     id: "nexo",
-    since: "2026-11",
     logo: "/projetos/nexo.png",
     name: "Nexo",
     by: "Alehandro",
-    detail: "Plataforma que conectava profissionais e quem precisa de serviços, com perfis, publicações e conversas. Descontinuado.",
+    detail: "Plataforma que conectava profissionais e quem precisa de serviços, com perfis, publicações e conversas.",
     links: [],
     ended: true,
   },
   {
-    id: "feiras",
-    since: "2025-06",
-    logo: "/projetos/feiras.png",
-    name: "Feiras de Pernambuco",
-    by: "Alehandro e Guilherme",
-    detail: "Aplicativo que reunia as principais feiras têxteis do estado. Descontinuado.",
+    id: "pmjm",
+    name: "PMJM",
+    detail: "Sistema de gestão pública para registrar ocorrências da cidade, como buracos e obras, e distribuir o trabalho entre as equipes.",
     links: [],
     ended: true,
+  },
+  {
+    id: "agrotransparente",
+    name: "Agrotransparente",
+    detail: "A ideia cresceu em um projeto de outra pessoa.",
+    links: [],
+    ended: true,
+    destino: "A semente cresceu no quintal de um amigo",
   },
 ];
 

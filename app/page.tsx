@@ -3,6 +3,7 @@ import { Ground } from "@/components/Fallen";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { PedidoForm } from "@/components/PedidoForm";
+import { Compost } from "@/components/Compost";
 import { Cards, external } from "@/components/Project";
 import { Snap } from "@/components/Snap";
 import { Stage } from "@/components/Stage";
@@ -22,7 +23,6 @@ export default function Home() {
   const ordered = [...projects].sort((a, b) => (b.since ?? "9999").localeCompare(a.since ?? "9999"));
   const active = ordered.filter((project) => !project.ended && !project.unreleased);
   const unreleased = ordered.filter((project) => project.unreleased);
-  const ended = ordered.filter((project) => project.ended);
 
   return (
     <>
@@ -85,9 +85,11 @@ export default function Home() {
         <section id="encerrados" className="chao">
           <Ground />
           <div className="wrap">
-            <h2>Frutos que não vingaram</h2>
-            <p>Projetos encerrados. O que aprendemos com eles alimenta os próximos.</p>
-            <Cards projects={ended} seed={3} />
+            <h2>Frutos que nutriram a árvore</h2>
+            <p>
+              Nenhuma ideia se perde. O fruto cai, volta para a terra e alimenta o que cresce depois.
+            </p>
+            <Compost projects={projects} />
           </div>
         </section>
 
@@ -97,6 +99,9 @@ export default function Home() {
             <p className="lead">
               A SoluctionTree foi fundada por Alehandro e Guilherme. O atendimento é feito diretamente por
               quem desenvolve o seu projeto.
+            </p>
+            <p className="nome">
+              O “c” de Soluction é um desvio da grafia, meio proposital: remete a computação.
             </p>
             <ul className="people">
               {people.map((person) => (

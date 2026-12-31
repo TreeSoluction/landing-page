@@ -8,7 +8,7 @@ const iconFor = (href: string): IconName =>
   href.includes("github.com") ? "github" : href.includes("docs") ? "docs" : "abrir";
 
 /** Logo real do projeto. Quem não tem logo fica só com o nome. */
-function Mark({ project }: { project: Project }) {
+export function Mark({ project }: { project: Project }) {
   if (!project.logo) return null;
   return (
     <span className={project.id === "nexo" ? "mark longa" : "mark"}>
@@ -24,7 +24,7 @@ function Frame({ project, seed }: { project: Project; seed: number }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={project.shot} alt="" width={960} height={600} loading="lazy" />
   ) : (
-    <Art seed={seed} ripe={Boolean(project.ended)} />
+    <Art seed={seed} ripe={false} />
   );
   const href = project.links[0]?.href;
   return href ? (
@@ -38,7 +38,7 @@ function Frame({ project, seed }: { project: Project; seed: number }) {
 
 export function Card({ project, seed }: { project: Project; seed: number }) {
   return (
-    <li className="fruto" data-grow>
+    <li className="fruto" id={`p-${project.id}`} data-grow>
       <span className="ramo" aria-hidden="true" />
       <Frame project={project} seed={seed} />
       <div className="texto">

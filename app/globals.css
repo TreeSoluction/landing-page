@@ -169,16 +169,33 @@ a.tela:hover { transform: translateY(-4px); }
 /* Chão: o tronco termina aqui e os frutos caídos ficam sobre a terra. */
 .chao { padding: 0 0 4rem; background: var(--tint); color: var(--muted); }
 .chao h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-top: 2.5rem; }
-.chao .cacho { --bloco: 30px; margin: 2rem 0 0; }
-.chao .fruto:nth-child(even) { margin-top: 0; }
-.chao .ramo { display: none; }
-.chao .tela { border-color: var(--line); }
-.chao .tela, .chao .mark { filter: grayscale(1); opacity: 0.75; }
+/* Cada raiz desce das ideias antigas até o que elas nutriram. */
+.adubo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 2rem; }
+.adubo > li { display: flex; flex-direction: column; }
+.fio { --fio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect x='1' y='1' width='12' height='12' rx='2' fill='%2319AF72'/%3E%3C/svg%3E"); flex: 1; list-style: none; padding: 0; }
+.fio li { position: relative; padding: 0 0 1.5rem 2.25rem; }
+/* O fio de blocos e, em cada ideia, o fruto caído. */
+.fio li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 14px; background: var(--fio) repeat-y top / 14px 14px; }
+.fio li::after { content: ""; position: absolute; top: 0; left: -3px; width: 20px; height: 20px; border-radius: 4px; background: #ffb020; }
+.fio h3 { margin: 0; }
+.depois { color: var(--ink); }
+.destino { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 0.75rem; min-height: 14rem; color: var(--ink); text-decoration: none; }
+.destino .tela { flex-basis: 100%; margin: 0; border-color: var(--line); }
+.destino .stage { flex-basis: 100%; width: 120px; height: 120px; margin: 0; }
+a.destino strong { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1100px) {
+  .adubo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .adubo { grid-template-columns: minmax(0, 1fr); }
+  .destino { min-height: 0; }
+}
 .ground { display: block; width: 100%; height: 30px; fill: var(--violeta); opacity: 0.35; }
 
 /* Os dois sócios são os dois troncos. */
 .troncos h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); text-align: center; }
 .troncos .lead { margin-inline: auto; text-align: center; }
+.troncos .nome { max-width: 38rem; margin: -1rem auto 2.5rem; text-align: center; color: var(--muted); }
 .people { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 140px; }
 .people li { display: flex; flex-direction: column; }
 .tronco { height: 28px; margin-bottom: 1.25rem; transform-origin: right; background: repeating-linear-gradient(90deg, var(--azul) 0 27px, transparent 27px 30px); }
