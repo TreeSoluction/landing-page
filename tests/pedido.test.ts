@@ -83,6 +83,24 @@ describe("rota", () => {
       }),
     );
   });
+  it("confirma ao visitante sem repetir o que ele escreveu", async () => {
+    configure(true);
+    await post({ ...valid, name: "Compre já http://spam.example", deadline: "oferta-spam", token: "t" });
+    const mail = sendMail.mock.calls[1][0];
+    expect(mail.to).toEqual({ name: "", address: "maria@exemplo.com" });
+    expect(mail.replyTo).toBe("soluction@soluctiontree.com");
+    expect(mail.text).toContain("entraremos em contato");
+    for (const part of [mail.subject, mail.text, mail.html]) {
+      expect(part).not.toMatch(/spam|padaria|Maria/);
+    }
+  });
+  it("não perde o pedido se a confirmação falhar", async () => {
+    configure(true);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    sendMail.mockResolvedValueOnce({}).mockRejectedValueOnce(new Error("caixa cheia"));
+    expect((await post({ ...valid, token: "t" })).status).toBe(200);
+    expect(sendMail).toHaveBeenCalledTimes(2);
+  });
   it("não envia se a verificação anti-robô falhar", async () => {
     configure(false);
     expect((await post({ ...valid, token: "t" })).status).toBe(403);

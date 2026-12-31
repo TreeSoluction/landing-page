@@ -1,4 +1,5 @@
 import { createTransport } from "nodemailer";
+import { confirmacao } from "./confirmacao";
 import type { Pedido } from "./pedido";
 
 export async function sendPedido(url: string, pedido: Pedido) {
@@ -18,5 +19,18 @@ export async function sendPedido(url: string, pedido: Pedido) {
       "",
       pedido.description,
     ].join("\n"),
+  });
+}
+
+export async function sendConfirmacao(url: string, pedido: Pedido) {
+  const transport = createTransport(url);
+  const contact = process.env.CONTACT_EMAIL || "soluction@soluctiontree.com";
+  await transport.sendMail({
+    from: process.env.MAIL_FROM || undefined,
+    to: { name: "", address: pedido.email },
+    // O remetente não recebe respostas; elas vão para o contato que a equipe lê.
+    replyTo: contact,
+    headers: { "Auto-Submitted": "auto-replied" },
+    ...confirmacao(pedido.type, contact),
   });
 }
