@@ -153,6 +153,17 @@ export default function Home() {
             <div className="wrap narrow">
               <h2>Vamos plantar a sua?</h2>
               <p className="lead">Descreva sua necessidade. Responderemos pelo email informado.</p>
+              <div className="direto">
+                <p>Prefere conversar direto? Chame no WhatsApp.</p>
+                <p className="links">
+                  {people.map((person) => (
+                    <a key={person.whatsapp} href={whatsapp(person.whatsapp)} {...external}>
+                      <Icon name="whatsapp" />
+                      WhatsApp {person.name.split(" ")[0]}
+                    </a>
+                  ))}
+                </p>
+              </div>
               <PedidoForm siteKey={siteKey} email={email} />
             </div>
           </section>

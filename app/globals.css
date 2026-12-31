@@ -163,6 +163,8 @@ a.tela:hover { transform: translateY(-4px); }
 .raiz { display: none; }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 32px; }
+.direto { margin-bottom: 2rem; }
+.direto p { margin: 0 0 0.25rem; }
 .links a.docs { padding: 0.15rem 0.8rem; border: 2px solid currentColor; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
