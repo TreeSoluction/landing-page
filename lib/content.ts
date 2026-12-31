@@ -197,9 +197,13 @@ export const projects: Project[] = [
   },
 ];
 
+/** Abre a conversa no WhatsApp com a primeira mensagem já escrita. Número só com dígitos, com DDI. */
+export const whatsapp = (number: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent("Olá! Vim pelo site da SoluctionTree e quero conversar sobre um projeto.")}`;
+
 export const people = [
-  { name: "Alehandro S. Vidal", experience: "Programador na ReactorModel desde 2023.", bio: "Desenvolvedor full stack. Em 2026 lançou o Arrumo e o Broto, do produto à infraestrutura. Trabalha com React, TypeScript, NestJS e .NET.", email: "alehandrosv.contato@gmail.com", trunk: "azul", linkedin: "https://www.linkedin.com/in/alehandrosv/" },
-  { name: "Guilherme Mataveli Vianna", experience: "Analista de Planning Analytics na Netpartners.", bio: "Engenheiro de software com experiência em Python, C#/.NET e JavaScript. Gosta de estudar fundamentos, como a construção de um banco de dados do zero.", email: "mataveli91@gmail.com", trunk: "violeta", linkedin: "https://www.linkedin.com/in/guilhermematavelivianna/" },
+  { name: "Alehandro S. Vidal", whatsapp: "5554999997564", experience: "Programador na ReactorModel desde 2023.", bio: "Desenvolvedor full stack. Em 2026 lançou o Arrumo e o Broto, do produto à infraestrutura. Trabalha com React, TypeScript, NestJS e .NET.", email: "alehandrosv.contato@gmail.com", trunk: "azul", linkedin: "https://www.linkedin.com/in/alehandrosv/" },
+  { name: "Guilherme Mataveli Vianna", whatsapp: "5527998751326", experience: "Analista de Planning Analytics na Netpartners.", bio: "Engenheiro de software com experiência em Python, C#/.NET e JavaScript. Gosta de estudar fundamentos, como a construção de um banco de dados do zero.", email: "mataveli91@gmail.com", trunk: "violeta", linkedin: "https://www.linkedin.com/in/guilhermematavelivianna/" },
 ];
 
 export const stages = [

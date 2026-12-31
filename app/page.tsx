@@ -8,7 +8,7 @@ import { Cards, external } from "@/components/Project";
 import { Snap } from "@/components/Snap";
 import { Stage } from "@/components/Stage";
 import { Tree } from "@/components/Tree";
-import { people, projects, stages } from "@/lib/content";
+import { people, projects, stages, whatsapp } from "@/lib/content";
 
 // Lê as chaves do ambiente a cada acesso, para a mesma imagem servir em qualquer lugar.
 export const dynamic = "force-dynamic";
@@ -116,6 +116,10 @@ export default function Home() {
                       <Icon name="linkedin" />
                       LinkedIn
                     </a>
+                    <a href={whatsapp(person.whatsapp)} {...external} aria-label={`WhatsApp de ${person.name}`}>
+                      <Icon name="whatsapp" />
+                      WhatsApp
+                    </a>
                     {person.email && (
                       <a href={`mailto:${person.email}`}>
                         <Icon name="email" />
@@ -149,6 +153,17 @@ export default function Home() {
             <div className="wrap narrow">
               <h2>Vamos plantar a sua?</h2>
               <p className="lead">Descreva sua necessidade. Responderemos pelo email informado.</p>
+              <div className="direto">
+                <p>Prefere conversar direto? Chame no WhatsApp.</p>
+                <p className="botoes">
+                  {people.map((person) => (
+                    <a className="button zap" key={person.whatsapp} href={whatsapp(person.whatsapp)} {...external}>
+                      <Icon name="whatsapp" />
+                      WhatsApp {person.name.split(" ")[0]}
+                    </a>
+                  ))}
+                </p>
+              </div>
               <PedidoForm siteKey={siteKey} email={email} />
             </div>
           </section>
@@ -161,6 +176,12 @@ export default function Home() {
             <Logo dark />
           </a>
           <p className="links">
+            {people.map((person) => (
+              <a key={person.whatsapp} href={whatsapp(person.whatsapp)} {...external}>
+                <Icon name="whatsapp" />
+                WhatsApp {person.name.split(" ")[0]}
+              </a>
+            ))}
             <a href={`mailto:${email}`}>
               <Icon name="email" />
               {email}
