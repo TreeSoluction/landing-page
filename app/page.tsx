@@ -23,7 +23,6 @@ export default function Home() {
   const ordered = [...projects].sort((a, b) => (b.since ?? "9999").localeCompare(a.since ?? "9999"));
   const active = ordered.filter((project) => !project.ended && !project.unreleased);
   const unreleased = ordered.filter((project) => project.unreleased);
-  const ended = ordered.filter((project) => project.ended);
 
   return (
     <>
@@ -90,7 +89,7 @@ export default function Home() {
             <p>
               Nenhuma ideia se perde. O fruto cai, volta para a terra e alimenta o que cresce depois.
             </p>
-            <Compost fallen={ended} projects={projects} />
+            <Compost projects={projects} />
           </div>
         </section>
 
