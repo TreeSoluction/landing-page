@@ -164,7 +164,10 @@ a.tela:hover { transform: translateY(-4px); }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 32px; }
 .direto { margin-bottom: 2rem; }
-.direto p { margin: 0 0 0.25rem; }
+.direto p { margin: 0 0 0.75rem; }
+.direto .botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+.night .button.zap { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; background: #4fcb8e; color: #181a33; text-decoration: none; }
+@media (max-width: 520px) { .direto .button { flex: 1 1 100%; } }
 .links a.docs { padding: 0.15rem 0.8rem; border: 2px solid currentColor; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
