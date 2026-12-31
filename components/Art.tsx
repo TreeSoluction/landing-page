@@ -2,7 +2,7 @@
  * Arte em blocos para quem ainda não tem tela no ar: um galho com folhas e um fruto.
  * Não imita o produto. A semente muda a posição do fruto e das folhas.
  */
-export function Art({ seed, ripe }: { seed: number; ripe: boolean }) {
+export function Art({ seed, ripe, fallen = false }: { seed: number; ripe: boolean; fallen?: boolean }) {
   const column = 5 + (seed % 5) * 2; // coluna do fruto
   const leaves = [
     [column - 3, 2], [column - 2, 2], [column - 2, 1],
@@ -17,10 +17,22 @@ export function Art({ seed, ripe }: { seed: number; ripe: boolean }) {
   );
   return (
     <svg className="arte" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {Array.from({ length: 16 }, (_, x) => block(x, 0, x % 2 ? "#7C4DEB" : "#3454F4"))}
+      {fallen ? (
+        <>
+          {/* Terra, raízes e o fruto caído sobre ela. */}
+          {Array.from({ length: 16 }, (_, x) => block(x, 8, "#383C66"))}
+          {Array.from({ length: 16 }, (_, x) => block(x, 9, x % 3 ? "#2B2E52" : "#383C66"))}
+          {[[column + 3, 8], [column + 4, 8], [column + 4, 9], [column + 5, 9]].map(([x, y]) => block(x, y, "#19AF72"))}
+          {fruit.map(([x, y]) => block(column + y - 2, x + 5, "#FFB020"))}
+        </>
+      ) : (
+        <>
+          {Array.from({ length: 16 }, (_, x) => block(x, 0, x % 2 ? "#7C4DEB" : "#3454F4"))}
       {leaves.map(([x, y], index) => block(x, y, index % 2 ? "#4FCB8E" : "#0E8F5F"))}
       {block(column, 1, "#3454F4")}
       {fruit.map(([x, y]) => block(column + x, y + 2, ripe ? "#FFB020" : "#19AF72"))}
+        </>
+      )}
     </svg>
   );
 }

@@ -169,16 +169,23 @@ a.tela:hover { transform: translateY(-4px); }
 /* Chão: o tronco termina aqui e os frutos caídos ficam sobre a terra. */
 .chao { padding: 0 0 4rem; background: var(--tint); color: var(--muted); }
 .chao h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-top: 2.5rem; }
-.chao .cacho { --bloco: 30px; margin: 2rem 0 0; }
-.chao .fruto:nth-child(even) { margin-top: 0; }
-.chao .ramo { display: none; }
-.chao .tela { border-color: var(--line); }
-/* Um único encerrado ocupa a linha toda, com o quadro ao lado do texto. */
-@media (min-width: 821px) {
-  .chao .fruto:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 340px minmax(0, 26rem); grid-template-rows: auto auto 1fr; column-gap: 2rem; }
-  .chao .fruto:only-child .tela { grid-row: 1 / -1; margin: 0; align-self: start; }
+/* Ideia antiga, raiz de blocos e o que nasceu dela. */
+.adubo { display: grid; gap: 3rem; margin-top: 2rem; }
+.adubo li { display: grid; grid-template-columns: minmax(0, 360px) minmax(60px, 1fr) minmax(0, 300px); align-items: start; }
+.adubo .tela { border-color: var(--line); }
+.raizes {
+  height: 30px; margin-top: 150px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1.5' y='1.5' width='27' height='27' rx='4.5' fill='%2319AF72'/%3E%3C/svg%3E") space left / 30px 30px;
 }
-.chao .tela, .chao .mark { filter: grayscale(1); opacity: 0.75; }
+.novo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
+.novo .tela { flex-basis: 100%; margin: 0; }
+.novo .stage { width: 120px; height: 120px; flex-basis: 100%; margin: 0; }
+a.novo strong { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .adubo li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .antigo, .novo { width: 100%; }
+  .raizes { width: 30px; height: 90px; margin: 0.5rem 0 0.75rem 11px; background-repeat: repeat-y; background-position: top; }
+}
 .ground { display: block; width: 100%; height: 30px; fill: var(--violeta); opacity: 0.35; }
 
 /* Os dois sócios são os dois troncos. */
@@ -225,6 +232,8 @@ a.tela:hover { transform: translateY(-4px); }
   .fruto :is(.tela, .texto, p) { transition: opacity 0.5s ease 0.3s, scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s, transform 0.25s ease; }
   .fruto[data-state="wait"] :is(.tela, .texto, p) { opacity: 0; scale: 0.96; }
   .fruto:hover .mark { animation: balanco 0.9s ease-in-out; }
+  .raizes { transition: clip-path 0.9s steps(8) 0.3s; clip-path: inset(0); }
+  .adubo li[data-state="wait"] .raizes { clip-path: inset(0 100% 0 0); }
   .tronco { transition: scale 0.8s steps(12); }
   .people li[data-state="wait"] .tronco { scale: 0 1; }
   .stage rect { transition: opacity 0.3s ease, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }

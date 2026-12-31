@@ -8,7 +8,8 @@ export type Project = {
   logo?: string; // arquivo em public/projetos; sem logo, o cartão mostra o fruto
   shot?: string; // tela do projeto no ar; com tela, ele ganha destaque
   since?: string; // quando começou (AAAA-MM ou AAAA-MM-DD). Define a ordem: troque aqui.
-  ended?: boolean;
+  ended?: boolean; // fruto que caiu e voltou para a terra
+  became?: string; // id do projeto que nasceu desta ideia, quando houver
   unreleased?: boolean;
 };
 
@@ -25,7 +26,7 @@ export const projects: Project[] = [
   },
   {
     id: "arrumo",
-    since: "2024-05",
+    since: "2026-10-07",
     logo: "/projetos/arrumo.svg",
     shot: "/projetos/arrumo-tela.webp",
     name: "Arrumo",
@@ -144,12 +145,22 @@ export const projects: Project[] = [
     unreleased: true,
   },
   {
+    id: "salon-calendar",
+    since: "2024-05",
+    name: "Salon Calendar",
+    by: "Alehandro",
+    detail: "Agenda para salões. A ideia amadureceu e deu origem a um sistema de gestão completo.",
+    links: [],
+    ended: true,
+    became: "arrumo",
+  },
+  {
     id: "nexo",
     since: "2026-11",
     logo: "/projetos/nexo.png",
     name: "Nexo",
     by: "Alehandro",
-    detail: "Plataforma que conectava profissionais e quem precisa de serviços, com perfis, publicações e conversas. Descontinuado.",
+    detail: "Plataforma que conectava profissionais e quem precisa de serviços, com perfis, publicações e conversas.",
     links: [],
     ended: true,
   },
