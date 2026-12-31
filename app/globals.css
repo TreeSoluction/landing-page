@@ -173,12 +173,18 @@ a.tela:hover { transform: translateY(-4px); }
 .chao .fruto:nth-child(even) { margin-top: 0; }
 .chao .ramo { display: none; }
 .chao .tela { border-color: var(--line); }
+/* Um único encerrado ocupa a linha toda, com o quadro ao lado do texto. */
+@media (min-width: 821px) {
+  .chao .fruto:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 340px minmax(0, 26rem); grid-template-rows: auto auto 1fr; column-gap: 2rem; }
+  .chao .fruto:only-child .tela { grid-row: 1 / -1; margin: 0; align-self: start; }
+}
 .chao .tela, .chao .mark { filter: grayscale(1); opacity: 0.75; }
 .ground { display: block; width: 100%; height: 30px; fill: var(--violeta); opacity: 0.35; }
 
 /* Os dois sócios são os dois troncos. */
 .troncos h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); text-align: center; }
 .troncos .lead { margin-inline: auto; text-align: center; }
+.troncos .nome { max-width: 38rem; margin: -1rem auto 2.5rem; text-align: center; color: var(--muted); }
 .people { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 140px; }
 .people li { display: flex; flex-direction: column; }
 .tronco { height: 28px; margin-bottom: 1.25rem; transform-origin: right; background: repeating-linear-gradient(90deg, var(--azul) 0 27px, transparent 27px 30px); }

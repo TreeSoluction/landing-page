@@ -98,6 +98,9 @@ export default function Home() {
               A SoluctionTree foi fundada por Alehandro e Guilherme. O atendimento é feito diretamente por
               quem desenvolve o seu projeto.
             </p>
+            <p className="nome">
+              O “c” de Soluction é um desvio da grafia, meio proposital: remete a computação.
+            </p>
             <ul className="people">
               {people.map((person) => (
                 <li key={person.name} className={person.trunk} data-grow>

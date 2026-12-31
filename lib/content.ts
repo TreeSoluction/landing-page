@@ -153,16 +153,6 @@ export const projects: Project[] = [
     links: [],
     ended: true,
   },
-  {
-    id: "feiras",
-    since: "2025-06",
-    logo: "/projetos/feiras.png",
-    name: "Feiras de Pernambuco",
-    by: "Alehandro e Guilherme",
-    detail: "Aplicativo que reunia as principais feiras têxteis do estado. Descontinuado.",
-    links: [],
-    ended: true,
-  },
 ];
 
 export const people = [
